@@ -16,12 +16,12 @@ jobs:
         env:
             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         steps:
-            - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
               with:
                   fetch-depth: 0
 
             - name: Set up Go
-              uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c
+              uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
               with:
                   go-version: "1.26.1"
                   check-latest: true
@@ -32,7 +32,7 @@ jobs:
 
             - name: SonarQube Cloud Scan
               if: ${{ env.SONAR_TOKEN != '' && github.actor != 'dependabot[bot]' }}
-              uses: SonarSource/sonarqube-scan-action@59db25f34e16620e48ab4bb9e4a5dce155cb5432
+              uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   SONAR_TOKEN: ${{ env.SONAR_TOKEN }}
@@ -47,7 +47,7 @@ jobs:
                   fi
 
             - name: Upload coverage
-              uses: codecov/codecov-action@57e3a136b779b570ffcdbf80b3bdc90e7fab3de2
+              uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
               with:
                   file: ./coverage.out
                   flags: unittests
@@ -59,10 +59,10 @@ jobs:
         permissions:
             contents: read
         steps:
-            - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
             - name: Set up Go
-              uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c
+              uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
               with:
                   go-version: "1.26.1"
                   check-latest: true
@@ -74,7 +74,7 @@ jobs:
                   ./bin/kubecrsh --help
 
             - name: Upload artifact
-              uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
               with:
                   name: kubecrsh-binary
                   path: bin/kubecrsh
